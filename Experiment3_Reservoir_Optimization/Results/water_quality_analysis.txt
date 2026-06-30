@@ -1,0 +1,49 @@
+=================================================================
+WATER QUALITY ANALYSIS — Extension 3
+Dissolved Oxygen (DO) Constraint Assessment
+=================================================================
+
+--- Constraint Description ---
+During the drought peak (Days 4–5), elevated water temperatures
+deplete dissolved oxygen. To protect downstream aquatic life,
+minimum release is raised from 10 m³/s to 15 m³/s on those days:
+  Standard Q_min        : 10.0 m³/s  (Days 1, 2, 3, 6, 7)
+  DO-constrained Q_min  : 15.0 m³/s  (Days 4, 5 — drought peak)
+
+--- Daily Release Comparison ---
+  Day    Inflow   Base (m³/s)    WQ (m³/s)      Diff
+  ----------------------------------------------------
+    1      15.0       11.2130      11.2130   -0.0000
+    2      12.0       10.0000      10.0000   -0.0000
+    3      10.0       10.0000      10.0000   -0.0000
+    4       8.0       10.0000      15.0000   +5.0000  <-- DO active
+    5      12.0       10.0000      15.0000   +5.0000  <-- DO active
+    6      15.0       25.4167      15.4167  -10.0000
+    7      18.0       18.0000      18.0000   -0.0000
+
+--- End-of-Day Storage Trajectories ---
+  Day       Base (m³)       WQ (m³)
+  ----------------------------------
+    1         827,200       827,200
+    2       1,000,000     1,000,000
+    3       1,000,000     1,000,000
+    4         827,200       395,200
+    5       1,000,000       136,000
+    6         100,000       100,000
+    7         100,000       100,000
+
+--- Revenue Comparison ---
+  Base optimisation revenue     : $ 48,455.51
+  WQ-constrained revenue        : $ 46,866.29
+  Cost of compliance            : $  1,589.22  (3.28% reduction)
+
+--- DO Constraint Satisfaction ---
+  Overall: PASS
+    Day 4: 15.0000 m³/s  (required >= 15.0 m³/s)  [PASS]
+    Day 5: 15.0000 m³/s  (required >= 15.0 m³/s)  [PASS]
+
+--- Interpretation ---
+  Compliance costs $1,589.22 (3.28%), reflecting the
+  value of water held back for later high-price generation.
+
+=================================================================

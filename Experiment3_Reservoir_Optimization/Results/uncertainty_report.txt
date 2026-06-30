@@ -1,0 +1,37 @@
+==============================================================
+UNCERTAINTY ANALYSIS REPORT
+Experiment 3: Reservoir Dispatch — Optional Extension
+==============================================================
+
+1. METHODOLOGY
+   Technique      : Monte Carlo Simulation
+   Scenarios      : 500
+   Perturbation   : ±20% uniform on each day's inflow independently
+   Model          : I_t' = I_t × U(0.80, 1.20)  for t = 1..7
+   Base inflow    : [15, 12, 10, 8, 12, 15, 18] m³/s
+   Optimizer      : linprog / HiGHS LP solver (mathematically equivalent to SLSQP
+                    for this linear program; SLSQP fails on LP-degenerate vertices)
+   Random seed    : 42 (fully reproducible)
+
+2. SUMMARY STATISTICS
+   Successful scenarios : 500 / 500
+   Failed scenarios     : 0
+   Mean revenue         : $48,215.74
+   Std deviation        : $2,261.07
+   Minimum revenue      : $42,315.55
+   Maximum revenue      : $54,417.91
+   Median revenue       : $48,189.82
+   Coeff of Variation   : 4.69%
+
+3. DETERMINISTIC COMPARISON
+   Deterministic revenue : $48,455.51
+   Scenarios within ±5%  : 69.6%
+
+4. ROBUSTNESS ASSESSMENT
+   MODERATELY ROBUST — 69.6% of scenarios fall within ±5%.
+
+   The deterministic solution has moderate sensitivity to inflow uncertainty.
+   Operational decisions should account for forecast error; consider scenario-based
+   planning or stochastic optimization for high-stakes releases.
+
+==============================================================

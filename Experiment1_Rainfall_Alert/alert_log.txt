@@ -1,0 +1,11 @@
+# Alert Log — Rainfall Monitor
+# Format: [timestamp] | alert_level | City | rainfall (mm/h)
+[2026-06-29 19:29:25] GREEN - Beijing: 0.0 mm/h
+[2026-06-29 19:29:26] GREEN - London: 0.0 mm/h
+[2026-06-29 19:29:26] GREEN - Tokyo: 0.0 mm/h
+[2026-06-29 19:33:12] GREEN - Beijing: 0.0 mm/h
+[2026-06-29 19:33:13] GREEN - London: 0.0 mm/h
+[2026-06-29 19:33:13] GREEN - Rome: 0.0 mm/h
+[2026-06-30 14:52:57] GREEN - Beijing: 0.0 mm/h
+[2026-06-30 14:52:57] GREEN - London: 0.0 mm/h
+[2026-06-30 14:52:58] GREEN - Rome: 0.0 mm/h

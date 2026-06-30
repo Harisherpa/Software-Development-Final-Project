@@ -1,0 +1,56 @@
+==============================================================
+ROLLING HORIZON OPTIMIZATION REPORT
+Experiment 3: Reservoir Dispatch -- Optional Extension
+==============================================================
+
+1. METHODOLOGY
+   Technique     : Rolling Horizon (Receding Horizon Control)
+   Window width  : 3 days
+   Advance step  : 1 day
+   Sub-problems  : 7 sequential LPs (one per day)
+   Optimizer     : linprog / HiGHS LP solver
+   At each step  : optimize releases for days [t, t+1, ..., t+W-1],
+                   execute only day-t release, update storage,
+                   shift window forward by 1 day.
+
+2. DAY-BY-DAY COMPARISON TABLE
+   Day   Inflow   Glob.Rel   RH.Rel     Glob.Stor       RH.Stor   Glob.Rev     RH.Rev
+   --------------------------------------------------------------------------------
+     1     15.0    11.2130  10.0000       827,200       932,000   4,751.96   4,237.92
+     2     12.0    10.0000  11.2130     1,000,000     1,000,000   4,237.92   4,751.96
+     3     10.0    10.0000  10.0000     1,000,000     1,000,000   4,237.92   4,237.92
+     4      8.0    10.0000  10.0000       827,200       827,200   4,237.92   4,237.92
+     5     12.0    10.0000  10.0000     1,000,000     1,000,000   5,297.40   5,297.40
+     6     15.0    25.4167  25.4167       100,000       100,000  16,157.07  16,157.07
+     7     18.0    18.0000  18.0000       100,000       100,000   9,535.32   9,535.32
+
+3. TOTAL REVENUE COMPARISON
+   Global optimum     : $48,455.51
+   Rolling horizon    : $48,455.51
+   Gap                : $0.00  (0.00%) -- effectively zero
+
+4. WHY THE REVENUE GAP IS ZERO FOR W=3
+   For this specific problem, W=3 is sufficient to achieve the global
+   optimum. The key price events are Days 5-6 ($0.10/$0.12/kWh). At
+   step t=3, the rolling horizon window covers days [3,4,5] with prices
+   [$0.08, $0.10, $0.12] -- it can already 'see' the price spike and
+   plan storage accordingly.
+
+   The day-by-day releases differ (Day 1/2 are swapped) but since both
+   days have the same price ($0.08/kWh), the swap is revenue-neutral.
+   Rolling horizon and global optimum converge to the same total.
+
+   A shorter window (W=1 or W=2) would be myopic to the Day 6 spike
+   and would produce a meaningful revenue gap.
+
+5. WHEN IS ROLLING HORIZON PREFERABLE IN PRACTICE?
+   - When inflow forecasts are uncertain and updated daily.
+     Perfect 7-day foresight is unrealistic; rolling horizon
+     re-optimizes each morning with the latest forecast data.
+   - Real-time operations: simpler to explain to dam operators
+     and more transparent -- each day's decision uses only
+     the most current information available.
+   - Good trade-off between solution quality and robustness
+     under forecast uncertainty.
+
+==============================================================

@@ -1,0 +1,46 @@
+=========================================================
+VALIDATION REPORT - Experiment 3: Reservoir Optimization
+=========================================================
+
+--- 1. Release Bounds  (Q_eco <= Q <= Q_max) ---
+  Day 1: Q = 11.2130 m3/s  [PASS]
+  Day 2: Q = 10.0000 m3/s  [PASS]
+  Day 3: Q = 10.0000 m3/s  [PASS]
+  Day 4: Q = 10.0000 m3/s  [PASS]
+  Day 5: Q = 10.0000 m3/s  [PASS]
+  Day 6: Q = 25.4167 m3/s  [PASS]
+  Day 7: Q = 18.0000 m3/s  [PASS]
+  Overall release bounds : PASS
+
+--- 2. Storage Bounds  (V_min <= V <= V_max) ---
+  Day 1: V =      827,200 m3  [PASS]
+  Day 2: V =    1,000,000 m3  [PASS]
+  Day 3: V =    1,000,000 m3  [PASS]
+  Day 4: V =      827,200 m3  [PASS]
+  Day 5: V =    1,000,000 m3  [PASS]
+  Day 6: V =      100,000 m3  [PASS]
+  Day 7: V =      100,000 m3  [PASS]
+  Overall storage bounds : PASS
+
+--- 3. Mass Balance  (V_t+1 = V_t + (I_t - Q_t)*dt) ---
+  Day 1: expected=     827,200  computed=     827,200  diff=0.0000  [PASS]
+  Day 2: expected=   1,000,000  computed=   1,000,000  diff=0.0000  [PASS]
+  Day 3: expected=   1,000,000  computed=   1,000,000  diff=0.0000  [PASS]
+  Day 4: expected=     827,200  computed=     827,200  diff=0.0000  [PASS]
+  Day 5: expected=   1,000,000  computed=   1,000,000  diff=0.0000  [PASS]
+  Day 6: expected=     100,000  computed=     100,000  diff=0.0000  [PASS]
+  Day 7: expected=     100,000  computed=     100,000  diff=0.0000  [PASS]
+  Overall mass balance : PASS
+
+--- 4. Revenue Verification ---
+  Optimiser reported  : $48,455.51
+  Independently calc  : $48,455.51
+  Difference          : $0.000000  [PASS]
+
+--- 5. Ecological Violations ---
+  No violations  [PASS]
+
+=========================================================
+Total Revenue : $48,455.51
+Expected      : ~$45,000
+=========================================================

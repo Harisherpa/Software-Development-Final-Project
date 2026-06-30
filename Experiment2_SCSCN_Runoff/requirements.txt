@@ -1,0 +1,4 @@
+numpy
+matplotlib
+pandas
+# pytest  # optional: required only to run the test suite (test_scscn.py)
